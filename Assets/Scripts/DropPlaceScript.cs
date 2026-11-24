@@ -34,7 +34,7 @@ public class DropPlaceScript : MonoBehaviour, IDropHandler
                 Debug.Log("Diff X Size: " + xSizeDiff);
                 Debug.Log("Diff Y Size: " + ySizeDiff);
 
-                if(diffZRot <= 7f && xSizeDiff <= 0.1f && ySizeDiff <= 0.1f)
+                if(diffZRot <= 7f && xSizeDiff <= 0.25f && ySizeDiff <= 0.25f)
                 {
                     Debug.Log("Car placed correctly!");
                     gameObjectsScript.inRightPlace = true;

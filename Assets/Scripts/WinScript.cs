@@ -1,46 +1,53 @@
-//using UnityEngine;
+using UnityEngine;
+using UnityEngine.UI;
 
-//public class WinScript : MonoBehaviour
-//{
-//    public GameObject winScreenPanel;
+public class WinScript : MonoBehaviour
+{
+    public GameObjectsScript gameObjects;
+    public TimerScript timer;          // assign your timer object
+    public GameObject winScreen;
+    public Text winTimeText;           // text on the win screen
 
-//    public void CheckWinCondition()
-//    {
-//        // 1. Find all active car objects currently alive in the scene
-//        // (Objects destroyed by bombs will automatically be excluded)
-//        CarState[] activeCars = FindObjectsByType<CarState>(FindObjectsSortMode.None);
+    [Header("Testing")]
+    public bool forceWin = false;
+    [SerializeField] private bool hasWon = false;
 
-//        // If all cars were destroyed by bombs, handle game over / no win
-//        if (activeCars.Length == 0)
-//        {
-//            Debug.Log("No cars left to place!");
-//            return;
-//        }
+    void Update()
+    {
+        if (forceWin && !hasWon)
+            TriggerWin();
+    }
 
-//        // 2. Check if every existing car is placed
-//        bool allCarsPlaced = true;
-//        foreach (CarState car in activeCars)
-//        {
-//            if (!car.isPlaced)
-//            {
-//                allCarsPlaced = false;
-//                break; // Stop checking as soon as one unplaced car is found
-//            }
-//        }
+    public void CheckWinCondition()
+    {
+        if (hasWon) return;
+        if (gameObjects == null || gameObjects.vehicleObjects == null) return;
 
-//        // 3. Trigger Win Screen if every remaining car is placed correctly
-//        if (allCarsPlaced)
-//        {
-//            Debug.Log("YOU WIN! All surviving cars are correctly placed.");
-//            ShowWinScreen();
-//        }
-//    }
+        foreach (GameObject vehicle in gameObjects.vehicleObjects)
+        {
+            if (vehicle == null) continue;
 
-//    private void ShowWinScreen()
-//    {
-//        if (winScreenPanel != null)
-//        {
-//            winScreenPanel.SetActive(true);
-//        }
-//    }
-//}
+            CarStateScript state = vehicle.GetComponent<CarStateScript>();
+            if (state == null || !state.isPlaced)
+                return;
+        }
+
+        TriggerWin();
+    }
+
+    void TriggerWin()
+    {
+        hasWon = true;
+
+        if (timer != null)
+        {
+            timer.StopTimer();
+            if (winTimeText != null)
+                winTimeText.text = timer.GetFormattedTime();
+        }
+
+        Time.timeScale = 0f; // freeze game time
+
+        if (winScreen != null) winScreen.SetActive(true);
+    }
+}

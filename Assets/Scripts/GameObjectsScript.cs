@@ -69,6 +69,7 @@ public class GameObjectsScript : MonoBehaviour
     public Canvas canvas;
     public AudioSource carSoundSource;
     public AudioClip[] sounds;
+    public WinScript winScript;
 
     [HideInInspector]
     public bool inRightPlace = false;
@@ -174,16 +175,7 @@ public class GameObjectsScript : MonoBehaviour
 
     public void CheckWinCondition()
     {
-        foreach (GameObject vehicle in vehicleObjects)
-        {
-            if (vehicle == null) continue;
-
-            CarStateScript state = vehicle.GetComponent<CarStateScript>();
-            if (state == null || !state.isPlaced)
-                return; // a car is missing the script or isn't placed yet
-        }
-
-        Debug.Log("YOU WIN! All cars placed.");
-        // winScreen.SetActive(true);
+        if (winScript != null)
+            winScript.CheckWinCondition();
     }
 }
