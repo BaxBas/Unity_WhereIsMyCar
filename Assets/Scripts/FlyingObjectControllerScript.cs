@@ -19,10 +19,13 @@ public class FlyingObjectControllerScript : MonoBehaviour
     private bool isExploding = false;
     private Image image;
     private Color originalColor;
+    private WinScript winScript;
 
 
     void Start()
     {
+        winScript = Object.FindFirstObjectByType<WinScript>();
+
         canvasGroup = GetComponent<CanvasGroup>();
         if(canvasGroup == null)
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
@@ -77,11 +80,16 @@ public class FlyingObjectControllerScript : MonoBehaviour
         if (GameObjectsScript.isDragging && !isFadingout && RectTransformUtility.RectangleContainsScreenPoint(rectTransform, Input.mousePosition, Camera.main))
         {
             Debug.Log("The cursor collided while dragging an object");
-            if(GameObjectsScript.lastDragged != null)
+            if (GameObjectsScript.lastDragged != null)
             {
-                StartCoroutine(ShrinkAndDestroy(GameObjectsScript.lastDragged, 0.5f));
+                GameObject car = GameObjectsScript.lastDragged;
+
+                StartCoroutine(ShrinkAndDestroy(car, 0.5f));
                 GameObjectsScript.lastDragged = null;
                 GameObjectsScript.isDragging = false;
+
+                if (winScript != null)
+                    winScript.LoseHeart(car);   // takes a heart
             }
 
             if (CompareTag("Bomb"))

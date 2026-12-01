@@ -77,7 +77,7 @@ public class GameObjectsScript : MonoBehaviour
     public static bool isDragging = false;
 
 
-    
+
     void Awake()
     {
         PlaceVehiclePlacesRandomly();
