@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class WinScript : MonoBehaviour
 {
@@ -64,7 +65,7 @@ public class WinScript : MonoBehaviour
         yield return new WaitForSecondsRealtime(loseScreenDelay);
 
         if (loseTimeText != null && timer != null)
-            loseTimeText.text = "Time: " + timer.GetFormattedTime();
+            loseTimeText.text = "Laiks: " + timer.GetFormattedTime();
 
         Time.timeScale = 0f;
         if (loseScreen != null) loseScreen.SetActive(true);
@@ -135,5 +136,13 @@ public class WinScript : MonoBehaviour
     void StopTimer()
     {
         if (timer != null) timer.StopTimer();
+    }
+
+    public void Retry()
+    {
+        Time.timeScale = 1f;
+        GameObjectsScript.lastDragged = null;
+        GameObjectsScript.isDragging = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
