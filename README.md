@@ -1,15 +1,15 @@
 # Where is my car
-Spēles galvenais mērķis ir aizvilkt un pareizi ievietot katru mašīnu viņas vietā izvairoties no lidojošiem šķēršļiem.
+Spēles galvenais mērķis ir aizvilkt un pareizi ievietot katru mašīnu viņas vietā izvairoties no lidojošiem šķēršļiem. </br>
 <img width="728" height="407" alt="image" src="https://github.com/user-attachments/assets/56a291ef-24e0-4b9a-b67e-7f42350787c5" />
 
-**Šķēršļus ir iespējams iznīcināt ar bumbu palīdzību.** Novietojot kursoru uz bumbas, tā uzsprāgst un iznīcina visus objektus tās apkārtnē.
+**Šķēršļus ir iespējams iznīcināt ar bumbu palīdzību.** Novietojot kursoru uz bumbas, tā uzsprāgst un iznīcina visus objektus tās apkārtnē. </br>
 <img width="304" height="289" alt="image" src="https://github.com/user-attachments/assets/0068e12c-a212-46b0-96e5-c35a31ed9166" />
 
 ## Uzvarēšana un zaudēšana
 Spēlē uzvar, kad visas mašīnas ir ievietotas savās vietās. Vinnējot var iegūt 1 - 3 zvaigznes atkarībā no dzīvību skaita:
 - 3 zvaigznes - Nav pazaudēta neviena mašīna
 - 2 zvaigznes - Pazaudēta 1 mašīna
-- 1 zvaigzne - Pazaudētas 2 mašīnas
+- 1 zvaigzne - Pazaudētas 2 mašīnas </br>
 
 <img width="364" height="365" alt="image" src="https://github.com/user-attachments/assets/b3ae23fa-e4bd-456a-a60d-93c5e2d46301" />
 
