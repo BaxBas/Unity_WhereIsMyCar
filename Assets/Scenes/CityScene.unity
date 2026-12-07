@@ -5671,8 +5671,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 101, y: -160}
-  m_SizeDelta: {x: 253.2992, y: 47.4936}
+  m_AnchoredPosition: {x: 93, y: -170}
+  m_SizeDelta: {x: 263.3791, y: 47.4936}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1596332419
 MonoBehaviour:
@@ -5696,7 +5696,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 40
+    m_FontSize: 38
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 0
@@ -5887,7 +5887,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1651861035}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7079,8 +7079,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 11.907}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 65, y: -234}
-  m_SizeDelta: {x: 126.1086, y: 133.33}
+  m_AnchoredPosition: {x: 62.5397, y: -260.3354}
+  m_SizeDelta: {x: 99.8694, y: 49.1262}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2136908087
 MonoBehaviour:
@@ -7117,7 +7117,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 3126874556698342818, guid: c19c9d367c19d5748a20e66c506e5a56, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

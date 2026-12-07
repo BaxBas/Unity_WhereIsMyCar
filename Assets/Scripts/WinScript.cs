@@ -107,7 +107,7 @@ public class WinScript : MonoBehaviour
         StopTimer();
 
         if (winTimeText != null && timer != null)
-            winTimeText.text = "Time: " + timer.GetFormattedTime();
+            winTimeText.text = timer.GetFormattedTime();
 
         ShowStars();
 
